@@ -5,7 +5,7 @@ Welcome to the technical wiki for the SnakeEngine Linux driver and its userland 
 > Inspired by Cheat Engine’s DBK driver on Windows, SnakeEngine delivers privileged memory access, region discovery, and hardware breakpoints for Linux targets.
 
 ## Contents
-- [Architecture](Architecture.md)
+- [Architecture](Architecture)
 - [Installation](Installation.md)
 - [API Usage (C++)](API.md)
 - [Security Hardening](Security.md)
