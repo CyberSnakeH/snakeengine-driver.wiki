@@ -6,13 +6,13 @@ Welcome to the technical wiki for the SnakeEngine Linux driver and its userland 
 
 ## Contents
 - [Architecture](Architecture)
-- [Installation](Installation.md)
-- [API Usage (C++)](API.md)
-- [Security Hardening](Security.md)
-- [Troubleshooting](Troubleshooting.md)
-- [FAQ](FAQ.md)
-- [Contributing](Contributing.md)
-- [Changelog](Changelog.md)
+- [Installation](Installation)
+- [API Usage (C++)](API)
+- [Security Hardening](Security)
+- [Troubleshooting](Troubleshooting)
+- [FAQ](FAQ)
+- [Contributing](Contributing)
+- [Changelog](Changelog)
 
 ## Quick Start
 1) Install prerequisites and build/install everything:
