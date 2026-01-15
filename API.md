@@ -44,7 +44,7 @@ int main() {
 }
 ```
 
-## Key Methods
+## Key methods
 - Connection: `open()`, `close()`, `isOpen()`
 - Attachment: `attach(pid)`, `detach()`, `isAttached()`, `attachedPid()`
 - Memory:
@@ -54,18 +54,21 @@ int main() {
 - Regions: `queryMemoryRegions(start)`, `findRegion(addr)`
 - Breakpoints: `setBreakpoint(addr, type, length)`, `clearBreakpoint`, `clearAllBreakpoints`
 - Debug events: `pollEvents(maxEvents, timeout_ms)`
+- Event loop: `setEventCallback`, `clearEventCallback`, `startEventLoop`, `stopEventLoop`
 - Registers: `getRegisters(tid)`, `setRegisters(tid, regs)`
 - Control: `continueExecution`, `singleStep`, `suspend`, `resume`, `kill`
 - Physical: `readPhys`, `writePhys`, `virtToPhys`
+- Injection helpers: `injectAlloc`, `injectProtect`, `injectThread`, `manualMapLibrary`, `executeShellcode`
 - Utilities: `isDriverAvailable()`, `getDriverVersion()`, `listProcesses()`, `findProcessByName()`
 
-## Types and Structs
+## Types and structs
 - `snake::MemoryRegion`: base, size, protection, type, inode, path
 - `snake::Breakpoint`: slot/id, address, type, length
 - `snake::DebugEvent`: type, pid/tid, instruction address, accessed address, access size, DR slot, registers, instruction bytes, sequence, timestamp
-- `snake::Registers`: general-purpose, DR0–DR7, XMM, flags
+- `snake::Registers`: general-purpose, DR0-DR7, XMM, flags
 
 ## Notes
 - Calls are synchronous; heavy polling should be rate-limited.
-- Hardware breakpoints are limited to four slots (DR0–DR3) per attached process.
-- Ensure the process remains alive and permissions allow access (group `snakeengine`).***
+- Hardware breakpoints are limited to four slots (DR0-DR3) per attached process.
+- Thread enumeration (`getKernelThreads`) is currently a stub and returns an empty list.
+- Ensure the process remains alive and permissions allow access (group `snakeengine`).

@@ -1,22 +1,30 @@
 # Installation
 
-This page covers building, installing, and maintaining the driver and library. Use `deploy.sh` for a fully automated path.
+This page covers building, installing, and maintaining the driver and library. Use `deploy.sh` for the automated path.
 
-## Prerequisites
-- Linux headers matching the running kernel
+## Requirements
+- Linux kernel 6.1+ on x86_64 (stealth VMA unlinking relies on Maple Tree)
+- Kernel headers matching the running kernel
 - Build tools: gcc/g++, make, clang/llvm, cmake
 - libelf development headers
 - DKMS (recommended) for kernel updates
 - Optional: AppArmor (`apparmor_parser`), SELinux tooling (`selinux-policy-devel`/`checkpolicy`)
 
-## One-Liner (Recommended)
+## Quick start (recommended)
 ```bash
 ./deploy.sh build
 sudo ./deploy.sh install
 sudo ./deploy.sh load
 ```
 
-## `deploy.sh` Commands
+## Secure Boot (optional)
+If Secure Boot blocks module loading, sign the module after building:
+```bash
+./sign-module.sh
+```
+Follow the MOK enrollment prompts and reboot if required.
+
+## `deploy.sh` commands
 - `deps` (root): install build dependencies
 - `build`: build kernel module + userland lib
 - `install` (root): install everything (DKMS by default), udev, modprobe config, security profiles if available
@@ -27,22 +35,21 @@ sudo ./deploy.sh load
 - `vm`: optional rsync to a VM
 - Options: `--debug`, `--no-dkms`, `--no-selinux`, `--no-apparmor`, `--force`, `--prefix=PATH`, `-j/--jobs N`
 
-## Manual Build (kernel)
+## Manual build (kernel)
 ```bash
 cd kernel
 make
 sudo insmod snakedrv.ko   # or sudo modprobe snakedrv
 ```
 
-## Manual Build (userland)
+## Manual build (userland)
 ```bash
-mkdir -p build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
-make -j$(nproc)
-# or manual: clang++ -std=c++20 -fPIC -I../userland/include -shared ../userland/src/libsnakedrv.cpp -o libsnakedrv.so
+cd userland
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j$(nproc)
 ```
 
-## Installation Paths (default prefix `/usr/local`)
+## Installation paths (default prefix `/usr/local`)
 - Libraries: `/usr/local/lib/libsnakedrv.so` (and `.a` if built)
 - Headers: `/usr/local/include/snakeengine/`
 - Device: `/dev/snakedrv`
@@ -50,17 +57,17 @@ make -j$(nproc)
 - udev: `/etc/udev/rules.d/99-snakedrv.rules`
 - DKMS source: `/usr/src/snakedrv-<version>/` (if DKMS enabled)
 
-## Post-Install
+## Post-install
 ```bash
 sudo modprobe snakedrv
-sudo usermod -aG snakeengine $USER   # access to /dev/snakedrv
+sudo usermod -aG snakeengine $USER
 udevadm control --reload-rules && udevadm trigger
 ```
 
 ## Removal
 ```bash
+sudo ./deploy.sh unload
 sudo ./deploy.sh uninstall
-sudo ./deploy.sh unload   # if still loaded
 ```
 
 ## Notes
